@@ -36,13 +36,14 @@
   function countUp(el) {
     var target = parseInt(el.getAttribute('data-count'), 10);
     var suffix = el.getAttribute('data-suffix') || '';
-    if (reduceMotion) { el.textContent = target.toLocaleString('en-GB') + suffix; return; }
+    var fmt = el.hasAttribute('data-plain') ? function (n) { return String(n); } : function (n) { return n.toLocaleString('en-GB'); };
+    if (reduceMotion) { el.textContent = fmt(target) + suffix; return; }
     var start = null, dur = 1600;
     function step(ts) {
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
       var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased).toLocaleString('en-GB') + suffix;
+      el.textContent = fmt(Math.round(target * eased)) + suffix;
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
